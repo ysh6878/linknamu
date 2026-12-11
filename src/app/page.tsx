@@ -1,4 +1,4 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ProfileHeader from "@/components/ProfileHeader";
 import { profile } from "@/data/profile";
 
@@ -9,13 +9,7 @@ export default function Home() {
       <section className="flex w-full max-w-md flex-col items-center px-8 pt-16 pb-16 sm:rounded-[2.5rem] sm:border sm:border-white/80 sm:bg-white/45 sm:px-12 sm:py-16 sm:shadow-[0_30px_80px_-30px_rgb(180_110_70/0.35)] sm:backdrop-blur-xl">
         <ProfileHeader name={profile.name} bio={profile.bio} imageUrl={profile.imageUrl} />
 
-        <ul className="mt-12 flex w-full flex-col gap-4">
-          {profile.links.map((link) => (
-            <li key={link.id}>
-              <LinkCard {...link} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={profile.links} />
       </section>
     </main>
   );
