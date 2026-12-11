@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
+  /* 따뜻한 크림 → 연한 살구 톤 */
+  --cream: #fdf8f1;
+  --apricot: #fbe0cc;
+  --foreground: #2b2522;
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family: var(--font-sans);
+  /* 위에서 아래로 은은하게 짙어지는 그라데이션 + 위쪽에 부드러운 빛 */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(255 255 255 / 0.7), transparent 70%),
+    linear-gradient(180deg, var(--cream) 0%, #fcecdf 55%, var(--apricot) 100%);
+  background-attachment: fixed;
+  word-break: keep-all;
 }

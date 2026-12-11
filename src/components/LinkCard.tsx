@@ -17,7 +17,15 @@ export default function LinkCard({ id, title, url }: Link) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={recordClick}
-      className="block w-full rounded-xl border border-neutral-200 bg-white px-5 py-4 text-center font-medium shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-md active:translate-y-0"
+      className={[
+        "block w-full rounded-[1.25rem] px-6 py-[1.125rem] text-center text-[15px] font-semibold text-stone-800",
+        // 글래스모피즘: 반투명 흰 면 + 배경 흐림 + 밝은 테두리와 위쪽 하이라이트
+        "border border-white/70 bg-white/40 backdrop-blur-xl backdrop-saturate-150",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.85),0_8px_24px_-14px_rgb(150_90_50/0.3)]",
+        // 절제된 호버: 움직임 없이 면이 조금 밝아지는 정도
+        "transition-colors duration-300 hover:border-white/90 hover:bg-white/60",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300",
+      ].join(" ")}
     >
       {title}
     </a>
